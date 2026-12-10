@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación de Marketing Digital: Papatas (Ecuador)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Configuración personalizada de Tailwind para la paleta Morado y Amarillo -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        papatas: {
+                            purpleDark: '#3B0764',
+                            purpleMain: '#581C87',
+                            purpleBright: '#7E22CE',
+                            purpleSoft: '#FAF5FF',
+                            purpleBorder: '#E9D5FF',
+                            yellowBright: '#FACC15',
+                            yellowGold: '#EAB308',
+                            yellowSoft: '#FEF08A',
+                            yellowPale: '#FEFCE8'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-papatas-purpleSoft text-slate-800 antialiased selection:bg-papatas-yellowBright selection:text-papatas-purpleDark">
+
+    <!-- Navegación Fija Superior -->
+    <nav class="sticky top-0 z-50 bg-papatas-purpleDark/95 backdrop-blur-md border-b border-papatas-purpleBright/40 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / Identificador -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-papatas-yellowBright text-papatas-purpleDark font-display font-extrabold text-lg shadow-sm group-hover:scale-105 transition-transform">
+                        P
+                    </span>
+                    <span class="font-display font-bold text-white text-base sm:text-lg tracking-tight">
+                        Papatas <span class="text-papatas-yellowBright">EC</span>
+                    </span>
+                </a>
+
+                <!-- Enlaces de Navegación (Desktop y Tablet) -->
+                <div class="hidden md:flex items-center space-x-1 lg:space-x-2 text-sm font-medium">
+                    <a href="#diagnostico" class="px-3 py-2 rounded-lg text-purple-100 hover:text-papatas-purpleDark hover:bg-papatas-yellowBright transition-colors">1. Diagnóstico</a>
+                    <a href="#cuatro-c" class="px-3 py-2 rounded-lg text-purple-100 hover:text-papatas-purpleDark hover:bg-papatas-yellowBright transition-colors">2. 4C</a>
+                    <a href="#canales" class="px-3 py-2 rounded-lg text-purple-100 hover:text-papatas-purpleDark hover:bg-papatas-yellowBright transition-colors">3. Canales</a>
+                    <a href="#herramientas" class="px-3 py-2 rounded-lg text-purple-100 hover:text-papatas-purpleDark hover:bg-papatas-yellowBright transition-colors">4. Herramientas</a>
+                    <a href="#validacion" class="px-3 py-2 rounded-lg bg-papatas-purpleMain text-papatas-yellowSoft border border-papatas-yellowBright/30 hover:bg-papatas-yellowBright hover:text-papatas-purpleDark transition-colors">Validación y Fuentes</a>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 rounded-lg text-papatas-yellowBright hover:bg-papatas-purpleMain focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-papatas-purpleMain border-t border-papatas-purpleBright/40 px-4 pt-2 pb-4 space-y-1">
+            <a href="#diagnostico" class="block px-3 py-2.5 rounded-lg text-white font-medium hover:bg-papatas-yellowBright hover:text-papatas-purpleDark">1. Diagnóstico (Etapas)</a>
+            <a href="#cuatro-c" class="block px-3 py-2.5 rounded-lg text-white font-medium hover:bg-papatas-yellowBright hover:text-papatas-purpleDark">2. Las 4C de Lauterborn</a>
+            <a href="#canales" class="block px-3 py-2.5 rounded-lg text-white font-medium hover:bg-papatas-yellowBright hover:text-papatas-purpleDark">3. Canales Sociales</a>
+            <a href="#herramientas" class="block px-3 py-2.5 rounded-lg text-white font-medium hover:bg-papatas-yellowBright hover:text-papatas-purpleDark">4. Ciclo de Herramientas</a>
+            <a href="#validacion" class="block px-3 py-2.5 rounded-lg text-papatas-yellowBright font-semibold hover:bg-papatas-yellowBright hover:text-papatas-purpleDark">Validación y Referencias</a>
+        </div>
+    </nav>
+
+    <!-- Header / Hero Section -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-papatas-purpleDark via-papatas-purpleMain to-papatas-purpleBright text-white py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <!-- Elementos decorativos sutiles -->
+        <div class="absolute top-0 right-0 -mt-16 -mr-16 w-72 h-72 rounded-full bg-papatas-yellowBright/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -mb-20 -ml-20 w-80 h-80 rounded-full bg-purple-400/10 blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-5xl mx-auto text-center">
+            <!-- Etiqueta superior -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-papatas-purpleDark/70 border border-papatas-yellowBright/50 text-papatas-yellowBright text-xs sm:text-sm font-semibold tracking-wide uppercase mb-6 shadow-md">
+                <span class="w-2 h-2 rounded-full bg-papatas-yellowBright animate-pulse"></span>
+                Negocios Electrónicos y Marketing Digital • Semana 11
+            </div>
+
+            <!-- Título principal -->
+            <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                Evaluación de Marketing Digital: <span class="text-papatas-yellowBright block sm:inline">Papatas (Ecuador)</span>
+            </h1>
+
+            <!-- Subtítulo -->
+            <p class="max-w-3xl mx-auto text-base sm:text-xl text-purple-100 leading-relaxed mb-10 font-normal">
+                Análisis estratégico basado en las etapas del marketing, las 4C de Lauterborn, canales sociales y ciclo de herramientas.
+            </p>
+
+            <!-- Resumen rápido en píldoras -->
+            <div class="flex flex-wrap justify-center gap-3 text-xs sm:text-sm font-semibold">
+                <span class="px-4 py-2 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 text-white">
+                    📍 Quito, Ecuador
+                </span>
+                <span class="px-4 py-2 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 text-white">
+                    🍟 Papatas Fries &amp; Toppings
+                </span>
+                <span class="px-4 py-2 rounded-xl bg-papatas-yellowBright text-papatas-purpleDark shadow-sm">
+                    📊 Evidencia Verificada 2026
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-20">
+
+        <!-- PASO 1: DIAGNÓSTICO -->
+        <section id="diagnostico" class="scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 border-b-2 border-papatas-purpleBorder pb-5">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-lg bg-papatas-purpleMain text-papatas-yellowBright text-xs font-bold uppercase tracking-wider mb-2">
+                        Paso 1 • Diagnóstico Evolutivo
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-papatas-purpleDark">
+                        ¿En qué etapa está? (Marketing 1.0 a 4.0)
+                    </h2>
+                </div>
+                <!-- Badge destacado -->
+                <div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-papatas-yellowBright text-papatas-purpleDark font-bold text-sm shadow-md border border-papatas-yellowGold">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                    <span>Transición: Marketing 2.0 (Consumidor) + Marketing 4.0 (Colaboración)</span>
+                </div>
+            </div>
+
+            <!-- Tarjetas comparativas -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <!-- Tarjeta Marketing 2.0 -->
+                <article class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border-2 border-papatas-purpleBorder hover:border-papatas-purpleBright transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-papatas-purpleSoft text-papatas-purpleMain font-display font-extrabold text-sm border border-papatas-purpleBorder">
+                            Etapa 2.0 • Consumidor
+                        </span>
+                        <span class="w-10 h-10 rounded-2xl bg-papatas-yellowPale text-papatas-purpleDark flex items-center justify-center font-bold border border-papatas-yellowBright">
+                            2.0
+                        </span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-papatas-purpleDark mb-3">
+                        Segmentación y Personalización Modular
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
+                        En lugar de ofrecer un producto único estandarizado, Papatas adapta su propuesta gastronómica a las preferencias y presupuesto de cada cliente mediante armado modular:
+                    </p>
+                    <ul class="space-y-2.5 text-sm text-slate-700">
+                        <li class="flex items-start gap-2.5">
+                            <span class="mt-1 w-2 h-2 rounded-full bg-papatas-purpleBright shrink-0"></span>
+                            <span><strong>Proteínas y Toppings variados:</strong> Carne mechada, chili, cochinilla, chorizo, cerdo BBQ y extras como huevo frito, guacamole y aros de calamar.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="mt-1 w-2 h-2 rounded-full bg-papatas-purpleBright shrink-0"></span>
+                            <span><strong>Más de 10 salsas artesanales:</strong> Mayonesa de ajo y tocino, albahaca, perejil, piña, entre otras.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="mt-1 w-2 h-2 rounded-full bg-papatas-purpleBright shrink-0"></span>
+                            <span><strong>Adaptación a nichos y bolsillo:</strong> Opción <em>"Miti Miti"</em> (mitad papa, mitad yuca) y alternativas económicas como el <em>Hot Dog Universitario</em>.</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- Tarjeta Marketing 4.0 -->
+                <article class="bg-papatas-purpleDark text-white rounded-3xl p-6 sm:p-8 shadow-lg border-2 border-papatas-purpleBright relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-papatas-yellowBright text-papatas-purpleDark font-display font-extrabold text-sm">
+                            Etapa 4.0 • Colaboración
+                        </span>
+                        <span class="w-10 h-10 rounded-2xl bg-papatas-purpleMain text-papatas-yellowBright flex items-center justify-center font-bold border border-papatas-yellowBright/40">
+                            4.0
+                        </span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-3">
+                        Integración Omnicanal y Comunidad Conectada
+                    </h3>
+                    <p class="text-purple-100 text-sm sm:text-base leading-relaxed mb-4">
+                        Combina la operación física tradicional en puntos estratégicos con ecosistemas digitales de entrega y participación activa de usuarios conectados:
+                    </p>
+                    <ul class="space-y-2.5 text-sm text-purple-100">
+                        <li class="flex items-start gap-2.5">
+                            <span class="mt-1 w-2 h-2 rounded-full bg-papatas-yellowBright shrink-0"></span>
+                            <span><strong>Presencia física + delivery digital:</strong> Locales en Quito (<em>Real Audiencia, Cumbayá, EkoPark, 12 de Octubre</em>) integrados con entregas mediante <strong>Uber Eats</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="mt-1 w-2 h-2 rounded-full bg-papatas-yellowBright shrink-0"></span>
+                            <span><strong>Comunidad activa en TikTok (<code class="text-papatas-yellowBright font-semibold">@papatas_ec</code>):</strong> Más de <strong>38.3K seguidores</strong> y <strong>266 videos</strong> publicados.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="mt-1 w-2 h-2 rounded-full bg-papatas-yellowBright shrink-0"></span>
+                            <span><strong>Participación social:</strong> Dinámicas donde invitan a los consumidores a etiquetar acompañantes y viralizar tendencias de consumo.</span>
+                        </li>
+                    </ul>
+                </article>
+            </div>
+
+            <!-- Nota sobre Marketing 3.0 -->
+            <div class="bg-papatas-yellowPale border-l-4 border-papatas-yellowGold rounded-r-2xl p-4 sm:p-5 flex items-start gap-3.5 shadow-sm">
+                <svg class="w-6 h-6 text-papatas-purpleMain shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <div class="text-sm text-papatas-purpleDark">
+                    <strong class="font-bold">Nota sobre Marketing 3.0 (Valores):</strong> No se incluye dentro de esta etapa debido a que <em>no existe evidencia pública verificable</em> de campañas o posicionamiento centrado en propósito ambiental o impacto social como eje central de marca.
+                </div>
+            </div>
+        </section>
+
+        <!-- PASO 2: LAS 4C (MODELO DE LAUTERBORN) -->
+        <section id="cuatro-c" class="scroll-mt-24">
+            <div class="mb-8 border-b-2 border-papatas-purpleBorder pb-5">
+                <span class="inline-block px-3 py-1 rounded-lg bg-papatas-yellowBright text-papatas-purpleDark text-xs font-bold uppercase tracking-wider mb-2">
+                    Paso 2 • Enfoque Centrado en el Cliente
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-papatas-purpleDark">
+                    Las 4C del Marketing Mix (Modelo de Lauterborn)
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1">
+                    Transición de las 4P tradicionales hacia la perspectiva del comprador ecuatoriano.
+                </p>
+            </div>
+
+            <!-- Grid de 4 tarjetas interactivas -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- C1: Consumidor -->
+                <div class="group bg-white rounded-3xl p-6 sm:p-7 border-2 border-papatas-purpleBorder shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-papatas-purpleBright transition-all duration-300">
+                    <div class="flex items-center gap-3.5 mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-papatas-purpleMain text-papatas-yellowBright flex items-center justify-center font-display font-extrabold text-xl group-hover:bg-papatas-yellowBright group-hover:text-papatas-purpleDark transition-colors">
+                            C1
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl font-extrabold text-papatas-purpleDark">Consumidor</h3>
+                            <p class="text-xs font-semibold text-papatas-purpleBright uppercase tracking-wide">Antes: Producto</p>
+                        </div>
+                    </div>
+                    <div class="inline-block px-3 py-1 rounded-lg bg-papatas-purpleSoft text-papatas-purpleMain text-xs font-bold mb-3">
+                        ¿Qué necesidad resolvemos?
+                    </div>
+                    <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                        Resuelve la necesidad de <strong>comida rápida indulgente, personalizable y práctica</strong> ("al paso" o a domicilio). Está dirigida a estudiantes y trabajadores en zonas comerciales y de oficinas de Quito que buscan porciones abundantes en formato cono o combos completos.
+                    </p>
+                </div>
+
+                <!-- C2: Costo -->
+                <div class="group bg-white rounded-3xl p-6 sm:p-7 border-2 border-papatas-purpleBorder shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-papatas-purpleBright transition-all duration-300">
+                    <div class="flex items-center gap-3.5 mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-papatas-purpleMain text-papatas-yellowBright flex items-center justify-center font-display font-extrabold text-xl group-hover:bg-papatas-yellowBright group-hover:text-papatas-purpleDark transition-colors">
+                            C2
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl font-extrabold text-papatas-purpleDark">Costo</h3>
+                            <p class="text-xs font-semibold text-papatas-purpleBright uppercase tracking-wide">Antes: Precio</p>
+                        </div>
+                    </div>
+                    <div class="inline-block px-3 py-1 rounded-lg bg-papatas-purpleSoft text-papatas-purpleMain text-xs font-bold mb-3">
+                        ¿Cuánto le cuesta en dinero, tiempo y esfuerzo?
+                    </div>
+                    <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-3">
+                        Ticket accesible (rango <strong>$$</strong>) con bajo esfuerzo de espera y traslado:
+                    </p>
+                    <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+                        <div class="p-2.5 rounded-xl bg-papatas-yellowPale border border-papatas-yellowGold/40 text-papatas-purpleDark">
+                            🌭 Hot Dog Univ.: <span class="font-extrabold">$1,75</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-papatas-yellowPale border border-papatas-yellowGold/40 text-papatas-purpleDark">
+                            🍟 Conos: <span class="font-extrabold">$2,99 – $3,50</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-papatas-purpleSoft border border-papatas-purpleBorder text-papatas-purpleDark">
+                            🍔 Combos: <span class="font-extrabold">$4,00 – $7,99</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-papatas-purpleSoft border border-papatas-purpleBorder text-papatas-purpleDark">
+                            🧀 Toppings/Salsas: <span class="font-extrabold">$0,65 – $1,25</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- C3: Conveniencia -->
+                <div class="group bg-white rounded-3xl p-6 sm:p-7 border-2 border-papatas-purpleBorder shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-papatas-purpleBright transition-all duration-300">
+                    <div class="flex items-center gap-3.5 mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-papatas-purpleMain text-papatas-yellowBright flex items-center justify-center font-display font-extrabold text-xl group-hover:bg-papatas-yellowBright group-hover:text-papatas-purpleDark transition-colors">
+                            C3
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl font-extrabold text-papatas-purpleDark">Conveniencia</h3>
+                            <p class="text-xs font-semibold text-papatas-purpleBright uppercase tracking-wide">Antes: Plaza</p>
+                        </div>
+                    </div>
+                    <div class="inline-block px-3 py-1 rounded-lg bg-papatas-purpleSoft text-papatas-purpleMain text-xs font-bold mb-3">
+                        ¿Dónde y cómo le es más fácil comprar?
+                    </div>
+                    <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                        Compra omnicanal que facilita el acceso: atención presencial en puntos estratégicos de Quito (<em>Real Audiencia, Cumbayá, EkoPark, 12 de Octubre</em>), pedidos digitales a domicilio vía <strong>Uber Eats</strong> (horario referencial <strong>11:00 a 21:00</strong>) y contacto directo por <strong>WhatsApp</strong>.
+                    </p>
+                </div>
+
+                <!-- C4: Comunicación -->
+                <div class="group bg-white rounded-3xl p-6 sm:p-7 border-2 border-papatas-purpleBorder shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-papatas-purpleBright transition-all duration-300">
+                    <div class="flex items-center gap-3.5 mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-papatas-purpleMain text-papatas-yellowBright flex items-center justify-center font-display font-extrabold text-xl group-hover:bg-papatas-yellowBright group-hover:text-papatas-purpleDark transition-colors">
+                            C4
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl font-extrabold text-papatas-purpleDark">Comunicación</h3>
+                            <p class="text-xs font-semibold text-papatas-purpleBright uppercase tracking-wide">Antes: Promoción</p>
+                        </div>
+                    </div>
+                    <div class="inline-block px-3 py-1 rounded-lg bg-papatas-purpleSoft text-papatas-purpleMain text-xs font-bold mb-3">
+                        ¿Cómo conversamos con él?
+                    </div>
+                    <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                        Comunicación <strong>bidireccional e informal</strong> en redes sociales. Emplea humor cotidiano, audios y tendencias virales, además de llamados a la acción directos en TikTok (<code class="text-papatas-purpleBright font-semibold">@papatas_ec</code>) para impulsar recomendaciones orgánicas entre pares.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PASO 3: CANALES SOCIALES -->
+        <section id="canales" class="scroll-mt-24">
+            <div class="mb-8 border-b-2 border-papatas-purpleBorder pb-5">
+                <span class="inline-block px-3 py-1 rounded-lg bg-papatas-purpleMain text-papatas-yellowBright text-xs font-bold uppercase tracking-wider mb-2">
+                    Paso 3 • Ecosistema Social Media
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-papatas-purpleDark">
+                    Dos Medios Sociales Clave y su Justificación
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1">
+                    Selección estratégica según objetivos de visibilidad, relación y conversión.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Canal 1: TikTok -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-md border-2 border-papatas-purpleBorder flex flex-col justify-between">
+                    <div>
+                        <div class="bg-papatas-purpleDark px-6 py-5 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-xl bg-papatas-yellowBright text-papatas-purpleDark flex items-center justify-center font-display font-extrabold">
+                                    01
+                                </span>
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-papatas-yellowSoft block">Red Social de Video Corto</span>
+                                    <h3 class="font-display text-xl font-extrabold text-white">TikTok (<span class="text-papatas-yellowBright">@papatas_ec</span>)</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 sm:p-7 space-y-4">
+                            <!-- Métricas destacadas -->
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-3.5 rounded-2xl bg-papatas-purpleSoft border border-papatas-purpleBorder text-center">
+                                    <span class="block font-display text-2xl font-extrabold text-papatas-purpleDark">&gt;38.300</span>
+                                    <span class="text-xs font-semibold text-slate-600">Seguidores activos</span>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-papatas-yellowPale border border-papatas-yellowGold/50 text-center">
+                                    <span class="block font-display text-2xl font-extrabold text-papatas-purpleDark">3,78%</span>
+                                    <span class="text-xs font-semibold text-slate-600">Engagement rate reportado</span>
+                                </div>
+                            </div>
+
+                            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                                <strong>Justificación estratégica:</strong> Es el canal principal de <em>visibilidad y viralidad</em> de la marca. El formato vertical corto permite exhibir el atractivo visual de los productos (el armado artesanal de conos con queso fundido, carnes y salsas) y conectar emocionalmente con audiencias jóvenes y urbanas en Ecuador.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 py-3.5 bg-papatas-purpleSoft border-t border-papatas-purpleBorder text-xs font-semibold text-papatas-purpleMain flex items-center justify-between">
+                        <span>Objetivo principal: Notoriedad y alcance</span>
+                        <span>266 videos publicados</span>
+                    </div>
+                </div>
+
+                <!-- Canal 2: WhatsApp -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-md border-2 border-papatas-purpleBorder flex flex-col justify-between">
+                    <div>
+                        <div class="bg-papatas-purpleMain px-6 py-5 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-xl bg-papatas-yellowBright text-papatas-purpleDark flex items-center justify-center font-display font-extrabold">
+                                    02
+                                </span>
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-papatas-yellowSoft block">Mensajería Instantánea</span>
+                                    <h3 class="font-display text-xl font-extrabold text-white">WhatsApp (Canal Comercial)</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 sm:p-7 space-y-4">
+                            <!-- Pilares de valor -->
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-3.5 rounded-2xl bg-papatas-yellowPale border border-papatas-yellowGold/50 text-center">
+                                    <span class="block font-display text-lg font-extrabold text-papatas-purpleDark">1 a 1</span>
+                                    <span class="text-xs font-semibold text-slate-600">Atención personalizada</span>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-papatas-purpleSoft border border-papatas-purpleBorder text-center">
+                                    <span class="block font-display text-lg font-extrabold text-papatas-purpleDark">Sin Fricción</span>
+                                    <span class="text-xs font-semibold text-slate-600">Cierre de venta directo</span>
+                                </div>
+                            </div>
+
+                            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                                <strong>Justificación estratégica:</strong> Dentro de la clasificación de medios sociales del curso, la mensajería instantánea cumple el rol crítico de <em>relación y conversión</em>. Permite resolver dudas rápidas de menú o ubicación, coordinar pedidos directos en locales de Quito y fidelizar clientes frecuentes sin intermediarios.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 py-3.5 bg-papatas-purpleSoft border-t border-papatas-purpleBorder text-xs font-semibold text-papatas-purpleMain flex items-center justify-between">
+                        <span>Objetivo principal: Relación y servicio</span>
+                        <span>Canal directo local</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PASO 4: HERRAMIENTAS (CICLO DE TRABAJO) -->
+        <section id="herramientas" class="scroll-mt-24">
+            <div class="mb-8 border-b-2 border-papatas-purpleBorder pb-5">
+                <span class="inline-block px-3 py-1 rounded-lg bg-papatas-yellowBright text-papatas-purpleDark text-xs font-bold uppercase tracking-wider mb-2">
+                    Paso 4 • Stack Tecnológico
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-papatas-purpleDark">
+                    Ciclo de Herramientas: Crear, Publicar y Medir
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1">
+                    Flujo operativo alineado al Capítulo 3 para sostener la presencia digital y medir resultados reales.
+                </p>
+            </div>
+
+            <!-- Flujo Visual de 3 Pasos con Conectores -->
+            <div class="relative grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+                <!-- Paso 1: Crear -->
+                <div class="relative bg-white rounded-3xl p-6 sm:p-7 border-2 border-papatas-purpleBorder shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-papatas-purpleDark text-papatas-yellowBright text-xs font-extrabold uppercase">
+                                Fase 1 • Crear
+                            </span>
+                            <svg class="w-7 h-7 text-papatas-purpleBright" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-2xl font-extrabold text-papatas-purpleDark mb-2">
+                            CapCut <span class="text-base font-bold text-papatas-purpleBright">(y Canva)</span>
+                        </h3>
+                        <p class="text-slate-700 text-sm leading-relaxed">
+                            Edición ágil de videos verticales cortos con cortes dinámicos, textos llamativos en pantalla y audios en tendencia optimizados para el algoritmo de TikTok, complementado con Canva para piezas gráficas promocionales.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-papatas-purpleBorder text-xs font-bold text-papatas-purpleMain">
+                        Salida: Piezas audiovisuales de alto impacto
+                    </div>
+                </div>
+
+                <!-- Paso 2: Publicar -->
+                <div class="relative bg-white rounded-3xl p-6 sm:p-7 border-2 border-papatas-purpleBorder shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-papatas-purpleDark text-papatas-yellowBright text-xs font-extrabold uppercase">
+                                Fase 2 • Publicar
+                            </span>
+                            <svg class="w-7 h-7 text-papatas-purpleBright" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-2xl font-extrabold text-papatas-purpleDark mb-2">
+                            Meta Business Suite <span class="text-base font-bold text-papatas-purpleBright">(o Buffer / Hootsuite)</span>
+                        </h3>
+                        <p class="text-slate-700 text-sm leading-relaxed">
+                            Centralización y programación anticipada de contenido en franjas horarias críticas previas al almuerzo (<strong>11:00–13:00</strong>) y cena, asegurando constancia sin interrumpir las horas pico de operación en cocina.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-papatas-purpleBorder text-xs font-bold text-papatas-purpleMain">
+                        Salida: Distribución puntual y constante
+                    </div>
+                </div>
+
+                <!-- Paso 3: Medir -->
+                <div class="relative bg-papatas-purpleDark text-white rounded-3xl p-6 sm:p-7 border-2 border-papatas-yellowBright shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-papatas-yellowBright text-papatas-purpleDark text-xs font-extrabold uppercase">
+                                Fase 3 • Medir
+                            </span>
+                            <svg class="w-7 h-7 text-papatas-yellowBright" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-2xl font-extrabold text-papatas-yellowBright mb-2">
+                            TikTok Analytics + Uber Eats Manager
+                        </h3>
+                        <p class="text-purple-100 text-sm leading-relaxed">
+                            Medición integral de alcance, reproducciones y tasa de interacción (<strong>3,78%</strong>), cruzada con métricas reales de conversión comercial: volumen de pedidos y calificaciones verificadas (<strong>4,0 ★ en Real Audiencia</strong> con +330 reseñas; <strong>4,4 ★ en EkoPark</strong>).
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-papatas-purpleBright text-xs font-bold text-papatas-yellowSoft">
+                        Salida: Decisiones basadas en datos reales
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE VALIDACIÓN METODOLÓGICA Y REFERENCIAS -->
+        <section id="validacion" class="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-10 border-2 border-papatas-purpleBorder shadow-md">
+            <div class="mb-8">
+                <span class="inline-block px-3 py-1 rounded-lg bg-papatas-purpleSoft text-papatas-purpleMain text-xs font-bold uppercase tracking-wider mb-2 border border-papatas-purpleBorder">
+                    Rigor Académico y Evidencia
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-papatas-purpleDark">
+                    Explicación de la Validación de Respuestas
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1">
+                    Para evitar suposiciones o datos ficticios, cada afirmación se sometió a triangulación en tres niveles:
+                </p>
+            </div>
+
+            <!-- 3 Niveles de Validación -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <div class="p-5 rounded-2xl bg-papatas-purpleSoft border border-papatas-purpleBorder">
+                    <div class="w-8 h-8 rounded-lg bg-papatas-purpleDark text-papatas-yellowBright font-bold flex items-center justify-center text-sm mb-3">
+                        1
+                    </div>
+                    <h3 class="font-display font-bold text-papatas-purpleDark text-base mb-2">
+                        Validación Teórica
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        Todos los marcos conceptuales (etapas 1.0 a 4.0, matriz 4C, clasificación de medios sociales y ciclo de herramientas) provienen estrictamente del material de la Semana 11 (UDLA) y sus autores base (Shum Xie, 2019; Lauterborn, 1990).
+                    </p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-papatas-purpleSoft border border-papatas-purpleBorder">
+                    <div class="w-8 h-8 rounded-lg bg-papatas-purpleDark text-papatas-yellowBright font-bold flex items-center justify-center text-sm mb-3">
+                        2
+                    </div>
+                    <h3 class="font-display font-bold text-papatas-purpleDark text-base mb-2">
+                        Validación Comercial
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        Precios exactos, combos, ingredientes, horarios y calificaciones se extrajeron de catálogos públicos vigentes en <strong>Uber Eats Ecuador</strong> (Real Audiencia, Cumbayá y EkoPark), descartando locales cerrados (como El Recreo o NNUU).
+                    </p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-papatas-purpleSoft border border-papatas-purpleBorder">
+                    <div class="w-8 h-8 rounded-lg bg-papatas-purpleDark text-papatas-yellowBright font-bold flex items-center justify-center text-sm mb-3">
+                        3
+                    </div>
+                    <h3 class="font-display font-bold text-papatas-purpleDark text-base mb-2">
+                        Validación Digital
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        Las métricas de comunidad (38,3K seguidores, 266 videos y 3,78% de engagement) se verificaron mediante registros indexados de <strong>TikTok (@papatas_ec)</strong> y auditoría pública en Urlebird.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Referencias Citadas Formalmente -->
+            <div class="border-t-2 border-papatas-purpleBorder pt-8">
+                <h3 class="font-display text-lg font-extrabold text-papatas-purpleDark mb-4 flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-papatas-yellowGold"></span>
+                    Referencias Confiables Citadas
+                </h3>
+                <ul class="space-y-3 text-xs sm:text-sm text-slate-700 pl-4 border-l-2 border-papatas-yellowBright">
+                    <li>
+                        <strong>Lauterborn, B.</strong> (1990). <em>New Marketing Litany: Four Ps Passé: C-Words Take Over</em>. Advertising Age, 61(41), 26.
+                    </li>
+                    <li>
+                        <strong>Shum Xie, Y. M.</strong> (2019). <em>Marketing digital. Navegando en aguas digitales, sumérgete conmigo</em> (2.ª ed.). Ediciones de la U.
+                    </li>
+                    <li>
+                        <strong>Vásquez, M.</strong> (2026). <em>Negocios Electrónicos y Marketing Digital – Semana 11</em> [Presentación de clase]. Universidad de Las Américas (UDLA), Quito, Ecuador.
+                    </li>
+                    <li>
+                        <strong>Uber Eats Ecuador.</strong> (2026). <em>Catálogos, menús y reseñas públicas de Papatas Fries &amp; Toppings (Sucursales Real Audiencia, Cumbayá y EkoPark, Quito)</em>. Disponible en: <span class="text-papatas-purpleBright underline">https://www.ubereats.com/ec</span>
+                    </li>
+                    <li>
+                        <strong>TikTok / Urlebird.</strong> (2026). <em>Perfil público y métricas de interacción de Papatas Fries &amp; Toppings (@papatas_ec)</em>. Disponible en: <span class="text-papatas-purpleBright underline">https://www.tiktok.com/@papatas_ec</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Académico -->
+    <footer class="bg-papatas-purpleDark text-purple-200 border-t-4 border-papatas-yellowBright py-8 px-4 sm:px-6 lg:px-8 text-center">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="font-semibold text-white">
+                Evaluación de Emprendimiento Local • <span class="text-papatas-yellowBright">Papatas Fries &amp; Toppings</span>
+            </div>
+            <div>
+                Negocios Electrónicos y Marketing Digital • Semana 11 (UDLA)
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script mínimo para menú móvil responsivo -->
+    <script>
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Cerrar menú al hacer clic en un enlace
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+    </script>
+</body>
+</html>
